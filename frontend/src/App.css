@@ -1,23 +1,44 @@
+/* TikTok-style app styling */
 .App {
   background-color: #000000;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
-/* Hide scrollbar for webkit browsers */
+/* Hide scrollbars for webkit browsers */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom scrollbar for regular elements */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 4px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #1f1f1f;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #555;
-  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #888;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* Snap scroll for video feed */
+.snap-y {
+  scroll-snap-type: y mandatory;
+}
+
+.snap-start {
+  scroll-snap-align: start;
 }
 
 /* Line clamp utilities */
@@ -35,124 +56,223 @@
   overflow: hidden;
 }
 
-/* Smooth transitions */
-.transition-all {
-  transition-property: all;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 150ms;
+/* TikTok-style animations */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
-/* Custom hover effects */
-.hover-scale {
-  transition: transform 0.2s ease-in-out;
+.animate-spin-slow {
+  animation: spin-slow 3s linear infinite;
 }
 
-.hover-scale:hover {
-  transform: scale(1.02);
-}
-
-/* YouTube-like focus states */
-.focus-ring:focus {
-  outline: 2px solid #3b82f6;
-  outline-offset: 2px;
-}
-
-/* Custom button hover effects */
-.btn-hover {
-  transition: all 0.2s ease-in-out;
-}
-
-.btn-hover:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-}
-
-/* Loading animations */
-@keyframes pulse {
+/* Floating action button animation */
+@keyframes float {
   0%, 100% {
-    opacity: 1;
+    transform: translateY(0px);
   }
   50% {
-    opacity: .5;
+    transform: translateY(-5px);
   }
 }
 
-.animate-pulse {
-  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+.animate-float {
+  animation: float 2s ease-in-out infinite;
 }
 
-/* Sidebar hover effects */
-.sidebar-item {
-  transition: all 0.15s ease-out;
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(45deg, #ff0050, #ff4081, #ff6ec7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
-.sidebar-item:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-  transform: translateX(4px);
+/* TikTok-style button hover effects */
+.tiktok-button {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Video card hover effects */
-.video-card {
-  transition: all 0.2s ease-out;
-}
-
-.video-card:hover {
-  transform: translateY(-2px);
-}
-
-.video-thumbnail {
-  transition: all 0.2s ease-out;
-}
-
-.video-card:hover .video-thumbnail {
+.tiktok-button:hover {
   transform: scale(1.05);
 }
 
-/* Comment animations */
-.comment-enter {
-  opacity: 0;
-  transform: translateY(10px);
+.tiktok-button:active {
+  transform: scale(0.95);
 }
 
-.comment-enter-active {
-  opacity: 1;
-  transform: translateY(0);
-  transition: all 0.3s ease-out;
+/* Heart animation */
+@keyframes heartBeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
 }
 
-/* Search bar focus effects */
-.search-input:focus {
-  box-shadow: 0 0 0 2px #3b82f6;
-  border-color: #3b82f6;
+.animate-heart {
+  animation: heartBeat 0.5s ease-in-out;
 }
 
-/* Custom YouTube red */
-.youtube-red {
-  background-color: #ff0000;
+/* Video overlay gradients */
+.video-overlay-bottom {
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.8) 0%,
+    rgba(0, 0, 0, 0.4) 50%,
+    transparent 100%
+  );
 }
 
-.youtube-red:hover {
-  background-color: #cc0000;
+.video-overlay-top {
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.6) 0%,
+    transparent 100%
+  );
+}
+
+/* TikTok-style loading animation */
+@keyframes pulse-tiktok {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.05);
+  }
+}
+
+.animate-pulse-tiktok {
+  animation: pulse-tiktok 2s ease-in-out infinite;
+}
+
+/* Custom focus styles */
+.focus-tiktok:focus {
+  outline: 2px solid #fe2c55;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(254, 44, 85, 0.1);
+}
+
+/* TikTok red theme */
+.tiktok-red {
+  background-color: #fe2c55;
+}
+
+.tiktok-red:hover {
+  background-color: #e91e45;
+}
+
+/* TikTok pink theme */
+.tiktok-pink {
+  background: linear-gradient(45deg, #fe2c55, #ff0050);
+}
+
+.tiktok-pink:hover {
+  background: linear-gradient(45deg, #e91e45, #cc0040);
+}
+
+/* Blue verification badge */
+.verification-blue {
+  background-color: #20d5ec;
 }
 
 /* Text selection */
 ::selection {
-  background-color: #3b82f6;
+  background-color: #fe2c55;
   color: white;
 }
 
-/* Loading skeleton */
-.skeleton {
-  background: linear-gradient(90deg, #1f2937 25%, #374151 50%, #1f2937 75%);
-  background-size: 200% 100%;
-  animation: loading 1.5s infinite;
+/* Custom backdrop blur */
+.backdrop-blur-custom {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
-@keyframes loading {
+/* Video card hover effects */
+.video-card-hover {
+  transition: all 0.3s ease;
+}
+
+.video-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(254, 44, 85, 0.1);
+}
+
+/* Smooth transitions */
+.transition-smooth {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Loading skeleton for TikTok */
+.skeleton-tiktok {
+  background: linear-gradient(
+    90deg,
+    #1a1a1a 25%,
+    #2d2d2d 50%,
+    #1a1a1a 75%
+  );
+  background-size: 200% 100%;
+  animation: loading-tiktok 1.5s infinite;
+}
+
+@keyframes loading-tiktok {
   0% {
     background-position: 200% 0;
   }
   100% {
     background-position: -200% 0;
   }
+}
+
+/* Mobile-first responsive design */
+@media (max-width: 640px) {
+  .mobile-padding {
+    padding: 0.5rem;
+  }
+  
+  .mobile-text {
+    font-size: 0.875rem;
+  }
+}
+
+/* Action button animations */
+.action-button {
+  transition: all 0.2s ease;
+}
+
+.action-button:hover {
+  transform: scale(1.1);
+}
+
+.action-button:active {
+  transform: scale(0.9);
+}
+
+/* Floating elements */
+.floating {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Shake animation for notifications */
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+.animate-shake {
+  animation: shake 0.5s ease-in-out;
 }
