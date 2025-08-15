@@ -3,6 +3,7 @@ import { Search, TrendingUp, Hash, Music, Gamepad2, Heart } from "lucide-react";
 import { Input } from "../components/ui/input";
 import { Button } from "../components/ui/button";
 import { Badge } from "../components/ui/badge";
+import { mockTikTokVideos } from "../data/tiktokMockData";
 
 const Discover = () => {
   const [searchQuery, setSearchQuery] = useState("");
